@@ -1,0 +1,112 @@
+import { useState } from 'react'
+import { Menu, X, Moon, Sun } from 'lucide-react'
+import { useActiveSection } from '@/hooks/useActiveSection'
+import { useTheme } from '@/hooks/useTheme'
+import { profile } from '@/data/profile'
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'education', label: 'Education' },
+  { id: 'contact', label: 'Contact' },
+]
+
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  const { theme, toggleTheme } = useTheme()
+  const active = useActiveSection(NAV_ITEMS.map((i) => i.id))
+
+  const handleNavigate = (id: string) => {
+    setOpen(false)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-md dark:border-paper/10 dark:bg-navy/85">
+      <div className="mx-auto flex h-16 max-w-content items-center justify-between px-6 md:px-10">
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault()
+            handleNavigate('home')
+          }}
+          className="font-display text-lg font-medium tracking-tight text-ink dark:text-paper"
+        >
+          Riadh Halila
+        </a>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavigate(item.id)}
+              className={`relative rounded-sm px-3 py-2 font-mono text-[13px] uppercase tracking-wide transition-colors hover:bg-ledger/10 hover:text-ledger dark:hover:bg-ledger-light/10 dark:hover:text-ledger-light ${
+                active === item.id
+                  ? 'text-ledger dark:text-ledger-light'
+                  : 'text-ink/60 dark:text-paper/60'
+              }`}
+              aria-current={active === item.id ? 'true' : undefined}
+            >
+              {item.label}
+              {active === item.id && (
+                <span className="absolute inset-x-3 -bottom-[1px] h-[2px] bg-ledger dark:bg-ledger-light" />
+              )}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="rounded-sm p-2 text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink dark:text-paper/70 dark:hover:bg-paper/10 dark:hover:text-paper"
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <a
+            href={profile.resumeUrl}
+            className="hidden rounded-sm border border-ink/15 px-4 py-2 font-mono text-[13px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light sm:inline-flex"
+          >
+            Resume
+          </a>
+          <button
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            className="rounded-sm p-2 text-ink/70 hover:bg-ink/5 dark:text-paper/70 dark:hover:bg-paper/10 lg:hidden"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav
+          aria-label="Mobile"
+          className="border-t border-ink/10 bg-paper px-6 py-4 dark:border-paper/10 dark:bg-navy lg:hidden"
+        >
+          <ul className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.id}>
+                <button
+                  onClick={() => handleNavigate(item.id)}
+                  className={`w-full rounded-sm px-3 py-2.5 text-left font-mono text-sm uppercase tracking-wide transition-colors ${
+                    active === item.id
+                      ? 'bg-ledger/10 text-ledger dark:text-ledger-light'
+                      : 'text-ink/70 dark:text-paper/70 hover:bg-ledger/10 dark:hover:bg-ledger-light/10 hover:text-ledger dark:hover:text-ledger-light'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  )
+}
