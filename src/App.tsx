@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { LanguageProvider } from '@/i18n/LanguageContext'
 import { Navbar } from '@/components/Navbar'
 import { CursorGlow } from '@/components/CursorGlow'
@@ -15,9 +16,15 @@ function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-paper text-ink dark:bg-navy dark:text-paper">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-ledger focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper dark:focus:bg-ledger-light dark:focus:text-navy"
+        >
+          Skip to main content
+        </a>
         <CursorGlow />
         <Navbar />
-        <main>
+        <main id="main-content">
           <Hero />
           <About />
           <div className="hr-line" />
@@ -34,6 +41,7 @@ function App() {
           <Contact />
         </main>
         <Footer />
+        <Analytics />
       </div>
     </LanguageProvider>
   )

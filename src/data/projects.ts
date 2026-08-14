@@ -31,13 +31,11 @@ export interface Project {
   workflow?: WorkflowStep[];
   repoUrl: string | null; // set to a real GitHub URL when available
   demoUrl: string | null; // set to a real live-demo URL when available
-  image: string | null; // path under /public/projects/<slug>/, or null to use the generated placeholder card
-  gallery?: string[]; // additional screenshot paths under /public/projects/<slug>/, shown in the detail modal
+  image: string | null; // path under /public/images/projects/, or null to use the generated placeholder card
+  gallery?: string[]; // additional screenshot paths under /public/images/projects/, shown in the detail modal
   githubStars: number | null;
 }
 
-// IMPORTANT: repository/demo URLs and screenshots are left as placeholders
-// (null) until real links are supplied. See README.md → "Adding projects".
 const projectsEn: Project[] = [
   {
     slug: "bank-reconciliation-automation",
@@ -102,7 +100,7 @@ const projectsEn: Project[] = [
     results: [{ label: "Output", value: "Interactive executive dashboard" }],
     repoUrl: "https://github.com/RiadhHalila/Customer-Churn-Analysis",
     demoUrl: null,
-    image: "/projects/churn.jpg",
+    image: "/images/projects/churn.jpg",
     githubStars: null,
   },
   {
@@ -273,7 +271,7 @@ const projectsFr: Project[] = [
     results: [{ label: "Résultat", value: "Tableau de bord exécutif interactif" }],
     repoUrl: "https://github.com/RiadhHalila/Customer-Churn-Analysis",
     demoUrl: null,
-    image: "/projects/churn.jpg",
+    image: "/images/projects/churn.jpg",
     githubStars: null,
   },
   {

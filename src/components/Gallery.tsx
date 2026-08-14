@@ -1,29 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react'
-import { getAchievements } from '@/data/achievements'
 import { getGalleryPhotos } from '@/data/gallery'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
 
-interface Photo {
-  src: string
-  caption: string
-}
-
 export function Gallery() {
   const { lang } = useLanguage()
   const t = useUi(lang)
-  const achievements = getAchievements(lang)
-  const galleryPhotos = getGalleryPhotos(lang)
-
-  const allPhotos: Photo[] = useMemo(
-    () => [
-      ...achievements.filter((a) => a.image).map((a) => ({ src: a.image!, caption: a.title })),
-      ...galleryPhotos,
-    ],
-    [achievements, galleryPhotos],
-  )
+  const allPhotos = getGalleryPhotos(lang)
 
   const [broken, setBroken] = useState<Set<string>>(new Set())
   const visible = allPhotos.filter((p) => !broken.has(p.src))

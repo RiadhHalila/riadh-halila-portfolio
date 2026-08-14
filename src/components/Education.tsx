@@ -24,7 +24,7 @@ export function Education() {
       <div className="mb-8 flex flex-col items-start gap-4 rounded-sm border border-ink/10 bg-ink/[0.015] p-4 dark:border-paper/10 dark:bg-paper/[0.02] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <img
-            src="/gallery/verified-international-academic-qualifications.1.png"
+            src="/images/gallery/verified-international-academic-qualifications.1.png"
             alt={t.education.wesBadgeAlt}
             className="h-20 w-auto flex-shrink-0 drop-shadow-sm sm:h-24"
           />

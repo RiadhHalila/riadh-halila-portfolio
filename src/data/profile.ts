@@ -1,6 +1,4 @@
 // Central place to edit personal information.
-// Anything wrapped in "__PLACEHOLDER__" style strings must be replaced
-// before deployment — see README.md "Replacing placeholders".
 
 import type { Lang } from "@/i18n/LanguageContext";
 
@@ -11,7 +9,7 @@ const profileBase = {
   linkedin: "https://linkedin.com/in/riadh-halila-610081ba",
   github: "https://github.com/RiadhHalila",
   githubUsername: "RiadhHalila", // used for the live GitHub repos integration
-  photo: "/profile-photo.jpg", // drop your headshot in /public with this filename (see README)
+  photo: "/images/profile-photo.jpg", // drop your headshot in /public/images with this filename (see README)
 } as const;
 
 const profileEn = {

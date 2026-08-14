@@ -97,12 +97,13 @@ export function Hero() {
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="flex flex-col items-center justify-center border-l border-ink/10 pl-2 text-center dark:border-paper/10 sm:pl-4"
+                  tabIndex={0}
+                  className="group flex cursor-default flex-col items-center justify-center rounded-sm border-l border-ink/10 pl-2 text-center outline-none transition-all duration-300 hover:border-l-ledger hover:bg-ledger/5 hover:shadow-[0_0_24px_-6px_rgba(31,111,92,0.55)] focus-visible:border-l-ledger focus-visible:bg-ledger/5 focus-visible:shadow-[0_0_24px_-6px_rgba(31,111,92,0.55)] active:border-l-ledger active:bg-ledger/10 active:shadow-[0_0_28px_-6px_rgba(31,111,92,0.7)] dark:border-paper/10 dark:hover:border-l-ledger-light dark:hover:shadow-[0_0_24px_-6px_rgba(46,140,116,0.5)] dark:focus-visible:border-l-ledger-light dark:active:border-l-ledger-light dark:active:shadow-[0_0_28px_-6px_rgba(46,140,116,0.65)] sm:pl-4"
                 >
-                  <dt className="text-2xl font-medium text-ledger dark:text-ledger-light">
+                  <dt className="text-2xl font-medium text-ledger transition-colors duration-300 group-hover:text-ledger-dark group-active:text-ledger-dark dark:text-ledger-light dark:group-hover:text-ledger dark:group-active:text-ledger">
                     {s.value}
                   </dt>
-                  <dd className="mt-1 text-xs leading-snug text-ink/60 dark:text-paper/60">
+                  <dd className="mt-1 text-xs leading-snug text-ink/60 transition-colors duration-300 group-hover:text-ink/80 dark:text-paper/60 dark:group-hover:text-paper/80">
                     {s.label}
                   </dd>
                 </div>
