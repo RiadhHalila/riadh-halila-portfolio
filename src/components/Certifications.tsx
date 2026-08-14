@@ -2,9 +2,11 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Award, Trophy, Users, X } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
-import { certifications } from '@/data/certifications'
-import { achievements } from '@/data/achievements'
+import { getCertifications } from '@/data/certifications'
+import { getAchievements } from '@/data/achievements'
 import { Gallery } from '@/components/Gallery'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 function CertThumb() {
   return (
@@ -34,14 +36,18 @@ function AchievementThumb({ title, image, icon }: { title: string; image?: strin
 }
 
 export function Certifications() {
+  const { lang } = useLanguage()
+  const t = useUi(lang)
+  const certifications = getCertifications(lang)
+  const achievements = getAchievements(lang)
   const [selectedCert, setSelectedCert] = useState<{ title: string; src: string } | null>(null)
 
   return (
     <Section
       id="certifications"
       index="05"
-      eyebrow="Certifications"
-      title="Formal credentials backing the AI and data work."
+      eyebrow={t.certifications.eyebrow}
+      title={t.certifications.title}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {certifications.map((cert) => (
@@ -75,11 +81,11 @@ export function Certifications() {
                   onClick={(e) => e.stopPropagation()}
                   className="mt-1 inline-block font-mono text-xs uppercase tracking-wide text-ledger hover:text-ledger-dark dark:text-ledger-light"
                 >
-                  View credential
+                  {t.certifications.viewCredential}
                 </a>
               )}
               {!cert.image && (
-                <p className="mt-1 text-xs text-ink/40 dark:text-paper/40">Certificate image unavailable.</p>
+                <p className="mt-1 text-xs text-ink/40 dark:text-paper/40">{t.certifications.imageUnavailable}</p>
               )}
             </div>
           </div>
@@ -113,7 +119,7 @@ export function Certifications() {
 
       <div className="mt-14 border-t border-ink/10 pt-10 dark:border-paper/10">
         <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-slateline">
-          Achievements &amp; Involvement
+          {t.certifications.achievementsHeading}
         </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {achievements.map((a) => (

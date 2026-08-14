@@ -1,3 +1,5 @@
+import type { Lang } from "@/i18n/LanguageContext";
+
 export type ProjectCategory =
   | "AI & Machine Learning"
   | "Data & BI"
@@ -36,7 +38,7 @@ export interface Project {
 
 // IMPORTANT: repository/demo URLs and screenshots are left as placeholders
 // (null) until real links are supplied. See README.md → "Adding projects".
-export const projects: Project[] = [
+const projectsEn: Project[] = [
   {
     slug: "bank-reconciliation-automation",
     title: "Bank Reconciliation Automation",
@@ -206,6 +208,181 @@ export const projects: Project[] = [
     githubStars: null,
   },
 ];
+
+const projectsFr: Project[] = [
+  {
+    slug: "bank-reconciliation-automation",
+    title: "Automatisation du rapprochement bancaire",
+    tagline:
+      "Un pipeline n8n + LLM local qui automatise le rapprochement bancaire de bout en bout.",
+    categories: ["Automation", "Finance", "AI & Machine Learning"],
+    featured: true,
+    technologies: [
+      "n8n",
+      "Qwen (Ollama)",
+      "JavaScript",
+      "Notion API",
+      "Workflow Automation",
+    ],
+    problem:
+      "Le rapprochement bancaire est une tâche comptable récurrente et manuelle : les relevés arrivent en PDF, les chiffres suivent des conventions de formatage locales, et faire correspondre les écritures avec le grand livre est un travail répétitif et source d'erreurs.",
+    objective:
+      "Automatiser le processus de rapprochement de bout en bout, du relevé bancaire PDF brut jusqu'à un résultat apparié et vérifiable, en utilisant une pile d'automatisation locale et gratuite plutôt qu'une vérification manuelle ligne par ligne.",
+    solution:
+      "Un workflow n8n ingère les relevés bancaires PDF, extrait les montants avec un modèle Qwen exécuté localement via Ollama, et normalise le format numérique tunisien/français (espace comme séparateur de milliers, virgule comme décimale) ainsi que les conventions de signe comptable avant d'exécuter la logique de rapprochement. Les écritures appariées et non appariées sont exportées pour vérification.",
+    contribution:
+      "Conception de l'architecture du workflow de bout en bout, écriture de la logique de rapprochement en JavaScript, gestion du formatage spécifique à la comptabilité et des conventions débit/crédit, et itération sur le pipeline via un audit technique complet et des corrections.",
+    results: [
+      { label: "Coût de la pile", value: "Entièrement local et gratuit (n8n + Ollama)" },
+      { label: "Rapprochement manuel", value: "Automatisé" },
+    ],
+    workflow: [
+      { label: "Relevé bancaire (PDF)" },
+      { label: "Ingestion n8n" },
+      { label: "Extraction Qwen (Ollama)" },
+      { label: "Formatage & normalisation des signes" },
+      { label: "Logique de rapprochement" },
+      { label: "Résultat vérifiable" },
+    ],
+    repoUrl: "https://github.com/RiadhHalila/rapprochement-Bancaire-n8n",
+    demoUrl: null,
+    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "customer-churn-analysis",
+    title: "Analyse de l'attrition client",
+    tagline:
+      "Un projet Power BI transformant les données comportementales client en système d'alerte précoce sur l'attrition.",
+    categories: ["Data & BI"],
+    featured: true,
+    technologies: [
+      "Power BI",
+      "DAX",
+      "Data Visualization",
+      "Business Intelligence",
+    ],
+    problem:
+      "Les données client brutes indiquent rarement quels clients risquent de partir, ou le signal reste noyé dans les champs d'usage, de facturation et d'engagement.",
+    objective:
+      "Construire un tableau de bord Business Intelligence interactif qui fait ressortir les indicateurs d'attrition et les KPI comportementaux de manière directement exploitable par les décideurs.",
+    solution:
+      "Un tableau de bord Power BI combinant cartes de KPI, visuels de cohortes et de tendances, et filtrage en profondeur pour passer d'un taux d'attrition global aux segments et comportements précis qui le déterminent.",
+    contribution:
+      "Modélisation des données, mesures DAX, conception du tableau de bord et récit analytique reliant les KPI aux décisions métier.",
+    results: [{ label: "Résultat", value: "Tableau de bord exécutif interactif" }],
+    repoUrl: "https://github.com/RiadhHalila/Customer-Churn-Analysis",
+    demoUrl: null,
+    image: "/projects/churn.jpg",
+    githubStars: null,
+  },
+  {
+    slug: "medical-bi-dashboard",
+    title: "Tableau de bord BI médical",
+    tagline:
+      "Un tableau de bord de KPI de santé conçu pour un suivi rapide et piloté par les données.",
+    categories: ["Data & BI"],
+    featured: false,
+    technologies: ["Power BI", "Business Intelligence", "Data Visualization"],
+    problem:
+      "Les KPI de santé sont souvent examinés manuellement ou dans des rapports déconnectés, ce qui ralentit l'aide à la décision.",
+    objective:
+      "Consolider les indicateurs de santé clés dans un tableau de bord interactif unique pour un suivi plus rapide.",
+    solution:
+      "Un tableau de bord Power BI avec suivi des KPI et visualisation interactive conçu pour une lecture claire et rapide.",
+    contribution: "Conception du tableau de bord, sélection des KPI et visualisation des données.",
+    results: [
+      { label: "Résultat", value: "Tableau de bord interactif de KPI de santé" },
+    ],
+    repoUrl: "https://github.com/RiadhHalila/Dashboard-Power-BI-Medical",
+    demoUrl: null,
+    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "glioma-detection",
+    title: "Détection de gliomes — segmentation d'images médicales",
+    tagline:
+      "Un modèle de segmentation en deep learning pour l'imagerie des tumeurs cérébrales, atteignant un score Dice de 0,90.",
+    categories: ["AI & Machine Learning"],
+    featured: true,
+    technologies: [
+      "Python",
+      "Deep Learning",
+      "Computer Vision",
+      "BRATS Dataset",
+      "Image Segmentation",
+    ],
+    problem:
+      "La segmentation manuelle des régions de gliome sur les IRM est chronophage et nécessite une relecture spécialisée — un banc d'essai académique bien étudié pour la vision par ordinateur médicale.",
+    objective:
+      "Entraîner et évaluer un modèle de segmentation en deep learning sur le jeu de données BRATS, en tant que projet appliqué d'IA / vision par ordinateur.",
+    solution:
+      "Un pipeline de segmentation entraîné sur le jeu de données BRATS, évalué avec le coefficient de Dice comme métrique de performance principale.",
+    contribution: "Développement du modèle, pipeline d'entraînement et évaluation.",
+    results: [{ label: "Score Dice", value: "≈ 0,90" }],
+    repoUrl: "https://github.com/RiadhHalila/GliomaVision-DDIM",
+    demoUrl: null,
+    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "ai-art-gallery",
+    title: "Galerie d'art IA",
+    tagline:
+      "Une galerie React + Firebase conçue pour présenter des œuvres générées par IA.",
+    categories: ["Web Development", "AI & Machine Learning"],
+    featured: false,
+    technologies: ["React", "Firebase", "Generative AI"],
+    problem:
+      "Les œuvres générées par IA ont besoin d'une interface épurée et rapide pour être parcourues et partagées de manière pertinente.",
+    objective:
+      "Construire une application de galerie full-stack pour afficher et gérer des œuvres générées par IA.",
+    solution:
+      "Un front-end React adossé à Firebase, centré sur une UI/UX épurée pour parcourir les œuvres générées.",
+    contribution:
+      "Développement full-stack, UI front-end, intégration Firebase et structure des données.",
+    results: [{ label: "Résultat", value: "Application web full-stack React/Firebase" }],
+    repoUrl: "https://github.com/RiadhHalila/AI-Art-Gallery",
+    demoUrl: null,
+    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "realvisxl-v4-ai-photography-studio",
+    title: "Studio de photographie IA : photoréalisme piloté par LLM",
+    tagline:
+      "Un pipeline piloté par LLM associant le prompt engineering LLaMA 3 à SDXL pour la génération d'images photoréalistes.",
+    categories: ["AI & Machine Learning"],
+    featured: false,
+    technologies: [
+      "Python",
+      "PyTorch",
+      "LLaMA 3 (Groq API)",
+      "Stable Diffusion XL",
+      "Gradio",
+    ],
+    problem:
+      "Transformer des idées simples d'utilisateurs en images photoréalistes de qualité professionnelle nécessite un prompting technique détaillé et un pipeline de rendu que la plupart des utilisateurs n'ont pas l'expertise de construire eux-mêmes.",
+    objective:
+      "Construire un pipeline de génération d'images IA qui développe automatiquement des prompts basiques en prompts techniquement détaillés et les rend avec une haute fidélité photoréaliste.",
+    solution:
+      "Un agent d'expansion de prompts utilisant LLaMA 3 via Groq transforme des descriptions basiques en prompts techniquement denses couvrant l'éclairage, les caractéristiques d'objectif et les textures de peau, ensuite rendus par RealVisXL v4.0 (SDXL) avec VAE slicing et tiling pour une génération haute résolution sur du matériel milieu de gamme, le tout intégré dans une interface Gradio.",
+    contribution:
+      "Développement complet du pipeline, agent de prompt engineering LLM, intégration de la génération d'images SDXL, optimisation matérielle et interface Gradio.",
+    results: [
+      { label: "Résultat", value: "Pipeline Python/Gradio de génération d'images IA" },
+    ],
+    repoUrl: "https://github.com/RiadhHalila/RealvisXL_V4_Project",
+    demoUrl: null,
+    image: null,
+    githubStars: null,
+  },
+];
+
+export const projectsByLang = { en: projectsEn, fr: projectsFr } as const;
+export const getProjects = (lang: Lang) => projectsByLang[lang];
+export const projects = projectsEn;
 
 export const projectCategories: ("All" | ProjectCategory)[] = [
   "All",

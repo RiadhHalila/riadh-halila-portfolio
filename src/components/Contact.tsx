@@ -2,9 +2,14 @@ import { useState } from 'react'
 import { Mail, Linkedin, Github } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
-import { profile } from '@/data/profile'
+import { getProfile } from '@/data/profile'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 export function Contact() {
+  const { lang } = useLanguage()
+  const t = useUi(lang)
+  const profile = getProfile(lang)
   const [status, setStatus] = useState<'idle' | 'sent'>('idle')
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -15,7 +20,7 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" index="07" eyebrow="Contact" title="Let's build something useful.">
+    <Section id="contact" index="07" eyebrow={t.contact.eyebrow} title={t.contact.title}>
       <div className="grid gap-10 md:grid-cols-5">
         <div className="space-y-4 md:col-span-2">
           <a
@@ -30,7 +35,7 @@ export function Contact() {
             rel="noreferrer"
             className="flex items-center gap-3 text-sm text-ink/75 hover:text-ledger dark:text-paper/75 dark:hover:text-ledger-light"
           >
-            <Linkedin size={17} /> LinkedIn
+            <Linkedin size={17} /> {t.contact.linkedin}
           </a>
           <a
             href={profile.github}
@@ -38,7 +43,7 @@ export function Contact() {
             rel="noreferrer"
             className="flex items-center gap-3 text-sm text-ink/75 hover:text-ledger dark:text-paper/75 dark:hover:text-ledger-light"
           >
-            <Github size={17} /> GitHub
+            <Github size={17} /> {t.contact.github}
           </a>
           <p className="pt-2 text-sm text-ink/50 dark:text-paper/50">{profile.location}</p>
         </div>
@@ -47,7 +52,7 @@ export function Contact() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-paper/60">
-                Name
+                {t.contact.name}
               </label>
               <input
                 id="name"
@@ -58,7 +63,7 @@ export function Contact() {
             </div>
             <div>
               <label htmlFor="email" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-paper/60">
-                Email
+                {t.contact.email}
               </label>
               <input
                 id="email"
@@ -71,7 +76,7 @@ export function Contact() {
           </div>
           <div>
             <label htmlFor="message" className="mb-1.5 block font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-paper/60">
-              Message
+              {t.contact.message}
             </label>
             <textarea
               id="message"
@@ -81,10 +86,10 @@ export function Contact() {
               className="w-full rounded-sm border border-ink/15 bg-transparent px-3 py-2.5 text-sm text-ink outline-none focus:border-ledger dark:border-paper/15 dark:text-paper dark:focus:border-ledger-light"
             />
           </div>
-          <Button type="submit">{status === 'sent' ? 'Message sent' : 'Send message'}</Button>
+          <Button type="submit">{status === 'sent' ? t.contact.messageSent : t.contact.sendMessage}</Button>
           {status === 'sent' && (
             <p className="text-sm text-ledger dark:text-ledger-light">
-              Thanks — this form isn't wired to a backend yet, so please also reach out by email directly.
+              {t.contact.sentNote}
             </p>
           )}
         </form>

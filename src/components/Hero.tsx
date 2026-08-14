@@ -1,10 +1,17 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin } from "lucide-react";
-import { profile, stats } from "@/data/profile";
+import { getProfile, getStats } from "@/data/profile";
 import { LinkButton } from "@/components/ui/Button";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useUi } from "@/i18n/ui";
 
 export function Hero() {
+  const { lang } = useLanguage();
+  const t = useUi(lang);
+  const profile = getProfile(lang);
+  const stats = getStats(lang);
+
   return (
     <section
       id="home"
@@ -54,16 +61,16 @@ export function Hero() {
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              View Projects <ArrowDown size={15} />
+              {t.hero.viewProjects} <ArrowDown size={15} />
             </LinkButton>
-            <LinkButton href={profile.resumeUrl} variant="secondary">
-              Download Resume
+            <LinkButton href={profile.resumeUrl} variant="secondary" download>
+              {t.hero.downloadResume}
             </LinkButton>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn profile"
+              aria-label={t.hero.linkedinProfile}
               className="rounded-sm p-2.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ledger dark:text-paper/60 dark:hover:bg-paper/10 dark:hover:text-ledger-light"
             >
               <Linkedin size={20} />
@@ -72,7 +79,7 @@ export function Hero() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub profile"
+              aria-label={t.hero.githubProfile}
               className="rounded-sm p-2.5 text-ink/60 transition-colors hover:bg-ink/5 hover:text-ledger dark:text-paper/60 dark:hover:bg-paper/10 dark:hover:text-ledger-light"
             >
               <Github size={20} />

@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { Github, ExternalLink, Star, ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/data/projects'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 const categoryAccent: Record<string, string> = {
   Finance: 'border-l-ledger',
@@ -17,6 +19,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
+  const { lang } = useLanguage()
+  const t = useUi(lang)
   const primaryCategory = project.categories[0]
 
   return (
@@ -33,12 +37,12 @@ export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
             key={c}
             className="rounded-sm bg-ink/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink/60 dark:bg-paper/10 dark:text-paper/60"
           >
-            {c}
+            {t.projects.categories[c] ?? c}
           </span>
         ))}
         {project.featured && (
           <span className="rounded-sm bg-seal/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-seal">
-            Featured
+            {t.projects.featured}
           </span>
         )}
       </div>
@@ -60,7 +64,7 @@ export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
           onClick={onOpen}
           className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wide text-ledger transition-colors hover:text-ledger-dark dark:text-ledger-light dark:hover:text-ledger"
         >
-          View details <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          {t.projects.viewDetails} <ArrowUpRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
         <div className="flex items-center gap-3 text-ink/40 dark:text-paper/40">
           {project.githubStars !== null && (
@@ -72,7 +76,7 @@ export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
             href={project.repoUrl ?? '#'}
             target={project.repoUrl ? '_blank' : undefined}
             rel={project.repoUrl ? 'noreferrer' : undefined}
-            aria-label={project.repoUrl ? 'Repository' : 'Repository link unavailable'}
+            aria-label={project.repoUrl ? t.projects.repository : t.projects.repositoryUnavailable}
             className={`inline-flex items-center ${project.repoUrl ? 'hover:text-ledger dark:hover:text-ledger-light' : 'opacity-40 cursor-not-allowed'}`}
             onClick={(e) => {
               if (!project.repoUrl) e.preventDefault()
@@ -81,7 +85,7 @@ export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
             <Github size={16} />
           </a>
           {project.demoUrl && (
-            <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label="Live demo" className="hover:text-ledger dark:hover:text-ledger-light">
+            <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={t.projects.liveDemo} className="hover:text-ledger dark:hover:text-ledger-light">
               <ExternalLink size={16} />
             </a>
           )}

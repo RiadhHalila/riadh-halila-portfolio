@@ -1,10 +1,12 @@
+import type { Lang } from "@/i18n/LanguageContext";
+
 export interface SkillGroup {
   domain: string;
   code: string; // short ledger-style code shown next to the group
   skills: string[];
 }
 
-export const skillGroups: SkillGroup[] = [
+const skillGroupsEn: SkillGroup[] = [
   {
     domain: "Business & Finance",
     code: "FIN",
@@ -64,3 +66,68 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
 ];
+
+const skillGroupsFr: SkillGroup[] = [
+  {
+    domain: "Business & Finance",
+    code: "FIN",
+    skills: [
+      "Comptabilité",
+      "Opérations financières",
+      "Contrôle comptable",
+      "Analyse financière",
+      "Processus métier",
+    ],
+  },
+  {
+    domain: "Ressources Humaines",
+    code: "RH",
+    skills: ["Opérations RH", "Administration", "Recrutement / processus RH"],
+  },
+  {
+    domain: "Data & BI",
+    code: "BI",
+    skills: [
+      "Power BI",
+      "Analyse de données",
+      "Visualisation de données",
+      "Business intelligence",
+    ],
+  },
+  {
+    domain: "IA & Machine Learning",
+    code: "IA",
+    skills: [
+      "IA générative",
+      "Machine learning",
+      "Deep learning",
+      "Vision par ordinateur",
+      "NLP",
+      "RAG",
+    ],
+  },
+  {
+    domain: "Automatisation",
+    code: "AUTO",
+    skills: ["n8n", "Workflows IA", "Automatisation des processus", "Intégration LLM"],
+  },
+  {
+    domain: "Développement",
+    code: "DEV",
+    skills: [
+      "Python",
+      "React",
+      "JavaScript / TypeScript",
+      "Firebase",
+      "Streamlit",
+      "FastAPI",
+      "Angular",
+      "Node.js",
+      "Développement web",
+    ],
+  },
+];
+
+export const skillGroupsByLang = { en: skillGroupsEn, fr: skillGroupsFr } as const;
+export const getSkillGroups = (lang: Lang) => skillGroupsByLang[lang];
+export const skillGroups = skillGroupsEn;

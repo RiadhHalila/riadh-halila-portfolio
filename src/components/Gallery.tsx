@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, ImagePlus } from 'lucide-react'
-import { certifications } from '@/data/certifications'
-import { achievements } from '@/data/achievements'
-import { galleryPhotos } from '@/data/gallery'
+import { getAchievements } from '@/data/achievements'
+import { getGalleryPhotos } from '@/data/gallery'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 interface Photo {
   src: string
@@ -11,12 +12,17 @@ interface Photo {
 }
 
 export function Gallery() {
+  const { lang } = useLanguage()
+  const t = useUi(lang)
+  const achievements = getAchievements(lang)
+  const galleryPhotos = getGalleryPhotos(lang)
+
   const allPhotos: Photo[] = useMemo(
     () => [
       ...achievements.filter((a) => a.image).map((a) => ({ src: a.image!, caption: a.title })),
       ...galleryPhotos,
     ],
-    [],
+    [achievements, galleryPhotos],
   )
 
   const [broken, setBroken] = useState<Set<string>>(new Set())
@@ -45,7 +51,7 @@ export function Gallery() {
       <div className="mt-10 flex flex-col items-center gap-2 rounded-sm border border-dashed border-ink/15 py-10 text-center dark:border-paper/15">
         <ImagePlus size={22} className="text-ink/30 dark:text-paper/30" />
         <p className="font-mono text-xs uppercase tracking-wide text-ink/40 dark:text-paper/40">
-          Gallery — drop hackathon &amp; certificate photos in public/gallery, certifications or achievements
+          {t.gallery.empty}
         </p>
       </div>
     )
@@ -87,7 +93,7 @@ export function Gallery() {
           >
             <button
               onClick={() => setOpenIndex(null)}
-              aria-label="Close"
+              aria-label={t.gallery.close}
               className="absolute right-5 top-5 rounded-sm p-2 text-paper/70 hover:bg-paper/10 hover:text-paper"
             >
               <X size={22} />
@@ -97,7 +103,7 @@ export function Gallery() {
                 e.stopPropagation()
                 setOpenIndex((i) => (i === null ? null : (i - 1 + visible.length) % visible.length))
               }}
-              aria-label="Previous photo"
+              aria-label={t.gallery.previous}
               className="absolute left-3 top-1/2 -translate-y-1/2 rounded-sm p-2 text-paper/70 hover:bg-paper/10 hover:text-paper sm:left-6"
             >
               <ChevronLeft size={26} />
@@ -107,7 +113,7 @@ export function Gallery() {
                 e.stopPropagation()
                 setOpenIndex((i) => (i === null ? null : (i + 1) % visible.length))
               }}
-              aria-label="Next photo"
+              aria-label={t.gallery.next}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm p-2 text-paper/70 hover:bg-paper/10 hover:text-paper sm:right-6"
             >
               <ChevronRight size={26} />

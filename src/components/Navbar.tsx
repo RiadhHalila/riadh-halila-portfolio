@@ -2,22 +2,28 @@ import { useState } from 'react'
 import { Menu, X, Moon, Sun } from 'lucide-react'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useTheme } from '@/hooks/useTheme'
-import { profile } from '@/data/profile'
-
-const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
-]
+import { getProfile } from '@/data/profile'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
+  const { lang, toggleLang } = useLanguage()
+  const t = useUi(lang)
+  const profile = getProfile(lang)
+
+  const NAV_ITEMS = [
+    { id: 'home', label: t.nav.home },
+    { id: 'about', label: t.nav.about },
+    { id: 'experience', label: t.nav.experience },
+    { id: 'projects', label: t.nav.projects },
+    { id: 'skills', label: t.nav.skills },
+    { id: 'certifications', label: t.nav.certifications },
+    { id: 'education', label: t.nav.education },
+    { id: 'contact', label: t.nav.contact },
+  ]
+
   const active = useActiveSection(NAV_ITEMS.map((i) => i.id))
 
   const handleNavigate = (id: string) => {
@@ -39,7 +45,7 @@ export function Navbar() {
           Riadh Halila
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t.navbar.primary}>
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
@@ -61,21 +67,29 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <button
+            onClick={toggleLang}
+            aria-label={t.navbar.langLabel}
+            className="inline-flex w-9 flex-shrink-0 items-center justify-center rounded-sm py-2 font-mono text-[13px] uppercase tracking-wide text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink dark:text-paper/70 dark:hover:bg-paper/10 dark:hover:text-paper"
+          >
+            {lang === 'en' ? 'FR' : 'EN'}
+          </button>
+          <button
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label={theme === 'dark' ? t.navbar.switchToLight : t.navbar.switchToDark}
             className="rounded-sm p-2 text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink dark:text-paper/70 dark:hover:bg-paper/10 dark:hover:text-paper"
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a
             href={profile.resumeUrl}
-            className="hidden rounded-sm border border-ink/15 px-4 py-2 font-mono text-[13px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light sm:inline-flex"
+            download
+            className="hidden w-[104px] flex-shrink-0 justify-center rounded-sm border border-ink/15 px-4 py-2 font-mono text-[13px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light sm:inline-flex"
           >
-            Resume
+            {t.navbar.resume}
           </a>
           <button
             onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? t.navbar.closeMenu : t.navbar.openMenu}
             aria-expanded={open}
             className="rounded-sm p-2 text-ink/70 hover:bg-ink/5 dark:text-paper/70 dark:hover:bg-paper/10 lg:hidden"
           >
@@ -86,7 +100,7 @@ export function Navbar() {
 
       {open && (
         <nav
-          aria-label="Mobile"
+          aria-label={t.navbar.mobile}
           className="border-t border-ink/10 bg-paper px-6 py-4 dark:border-paper/10 dark:bg-navy lg:hidden"
         >
           <ul className="flex flex-col gap-1">
@@ -104,6 +118,15 @@ export function Navbar() {
                 </button>
               </li>
             ))}
+            <li className="pt-1 sm:hidden">
+              <a
+                href={profile.resumeUrl}
+                download
+                className="block w-full rounded-sm border border-ink/15 px-3 py-2.5 text-center font-mono text-sm uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light"
+              >
+                {t.navbar.resume}
+              </a>
+            </li>
           </ul>
         </nav>
       )}

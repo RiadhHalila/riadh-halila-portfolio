@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
 import { Github, Star, GitFork } from "lucide-react";
 import { fetchPublicRepos, type GitHubRepo } from "@/lib/github";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/data/profile";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useUi } from "@/i18n/ui";
 
 export function GitHubRepos() {
+  const { lang } = useLanguage();
+  const t = useUi(lang);
+  const profile = getProfile(lang);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
 
@@ -34,7 +39,7 @@ export function GitHubRepos() {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wide text-ledger hover:text-ledger-dark dark:text-ledger-light"
         >
-          <Github size={13} /> All repositories
+          <Github size={13} /> {t.githubRepos.allRepositories}
         </a>
       </div>
 

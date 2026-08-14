@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/data/profile";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 export function ProfilePhoto() {
+  const { lang } = useLanguage();
+  const profile = getProfile(lang);
   const [failed, setFailed] = useState(false);
   const initials = profile.name
     .split(" ")

@@ -1,14 +1,20 @@
 import { motion } from 'framer-motion'
 import { Section } from '@/components/ui/Section'
-import { skillGroups } from '@/data/skills'
+import { getSkillGroups } from '@/data/skills'
+import { useLanguage } from '@/i18n/LanguageContext'
+import { useUi } from '@/i18n/ui'
 
 export function Skills() {
+  const { lang } = useLanguage()
+  const t = useUi(lang)
+  const skillGroups = getSkillGroups(lang)
+
   return (
     <Section
       id="skills"
       index="04"
-      eyebrow="Skills"
-      title="Capabilities organized by domain, not a wall of logos."
+      eyebrow={t.skills.eyebrow}
+      title={t.skills.title}
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, i) => (
