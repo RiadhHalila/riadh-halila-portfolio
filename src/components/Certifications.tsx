@@ -45,7 +45,7 @@ export function Certifications() {
   return (
     <Section
       id="certifications"
-      index="05"
+      index="06"
       eyebrow={t.certifications.eyebrow}
       title={t.certifications.title}
     >

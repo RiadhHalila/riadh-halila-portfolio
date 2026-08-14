@@ -41,7 +41,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-ink/70 dark:text-paper/70"
+            className="mt-5 max-w-xl text-lg leading-relaxed text-ink/70 dark:text-paper/70 text-justify text-justify-last-left"
           >
             {profile.subTagline}
           </motion.p>

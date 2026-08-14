@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+
 <p align="center">
   <img src="public/portfolio.jpg" alt="Riadh Halila — portfolio preview" width="800">
 </p>
@@ -174,6 +175,26 @@ description isn't enough for recruiter-facing storytelling. Wire
 `fetchPublicRepos()` into a component only if you want a supplementary
 "More on GitHub" strip.
 
+### Contact form backend
+
+The Contact section posts to a Vercel serverless function
+(`api/contact.ts`) which sends the message via
+[Resend](https://resend.com). Two env vars are required:
+
+```
+RESEND_API_KEY=your-resend-api-key
+CONTACT_TO_EMAIL=riadh_halila@yahoo.com
+```
+
+Locally, put them in `.env.local` (already gitignored). For production,
+add both under **Vercel → Project → Settings → Environment Variables** —
+`.env.local` is not deployed, so the function will fail on Vercel until
+they're set there too.
+
+The sender address is `onboarding@resend.dev` (Resend's default test
+sender, works without domain verification). To send from your own domain
+instead, verify it in Resend and update `FROM_EMAIL` in `api/contact.ts`.
+
 ## Replacing placeholders
 
 Search the codebase for `__` to find every remaining placeholder:
@@ -282,4 +303,5 @@ Anything not confirmed (specific dates, employer names, quantified
 achievements, screenshots, live URLs) is left as an explicit `__PLACEHOLDER__`
 rather than invented — search for `__` before publishing to make sure none
 remain in content that will be public.
->>>>>>> f30c69d (Implémentation d'une version bilingue)
+
+> > > > > > > f30c69d (Implémentation d'une version bilingue)

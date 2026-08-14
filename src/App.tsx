@@ -27,9 +27,9 @@ function App() {
           <div className="hr-line" />
           <Skills />
           <div className="hr-line" />
-          <Certifications />
-          <div className="hr-line" />
           <Education />
+          <div className="hr-line" />
+          <Certifications />
           <div className="hr-line" />
           <Contact />
         </main>

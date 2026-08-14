@@ -80,25 +80,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">
                   {t.projectModal.problem}
                 </dt>
-                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75">{project.problem}</dd>
+                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75 text-justify text-justify-last-left">{project.problem}</dd>
               </div>
               <div>
                 <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">
                   {t.projectModal.objective}
                 </dt>
-                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75">{project.objective}</dd>
+                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75 text-justify text-justify-last-left">{project.objective}</dd>
               </div>
               <div>
                 <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">
                   {t.projectModal.solution}
                 </dt>
-                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75">{project.solution}</dd>
+                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75 text-justify text-justify-last-left">{project.solution}</dd>
               </div>
               <div>
                 <dt className="mb-1 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">
                   {t.projectModal.contribution}
                 </dt>
-                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75">{project.contribution}</dd>
+                <dd className="text-sm leading-relaxed text-ink/75 dark:text-paper/75 text-justify text-justify-last-left">{project.contribution}</dd>
               </div>
             </dl>
 

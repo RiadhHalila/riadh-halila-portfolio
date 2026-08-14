@@ -92,6 +92,7 @@ export const ui = {
       wesText: 'Credentials evaluated by World Education Services (WES), a designated Canadian credential assessment organization.',
       wesBadgeAlt: 'WES Verified International Academic Qualifications',
       requestReport: 'Request the full report',
+      verifyOnCredly: 'Verify on Credly',
     },
     contact: {
       eyebrow: 'Contact',
@@ -102,8 +103,16 @@ export const ui = {
       email: 'Email',
       message: 'Message',
       sendMessage: 'Send message',
+      sending: 'Sending…',
       messageSent: 'Message sent',
-      sentNote: "Thanks — this form isn't wired to a backend yet, so please also reach out by email directly.",
+      sentNote: "Thanks for reaching out — I'll get back to you soon.",
+      errorNote: 'Something went wrong sending your message. Please email me directly instead.',
+      errors: {
+        name: 'Please enter your name.',
+        email: 'Please enter your email.',
+        emailInvalid: 'Please enter a valid email address.',
+        message: 'Please enter a message.',
+      },
     },
     footer: {
       tagline: 'Business · Data · AI · Automation',
@@ -209,6 +218,7 @@ export const ui = {
       wesText: 'Diplômes évalués par World Education Services (WES), un organisme désigné d’évaluation des diplômes au Canada.',
       wesBadgeAlt: 'Badge WES — Qualifications académiques internationales vérifiées',
       requestReport: 'Demander le rapport complet',
+      verifyOnCredly: 'Vérifier sur Credly',
     },
     contact: {
       eyebrow: 'Contact',
@@ -219,8 +229,16 @@ export const ui = {
       email: 'E-mail',
       message: 'Message',
       sendMessage: 'Envoyer le message',
+      sending: 'Envoi…',
       messageSent: 'Message envoyé',
-      sentNote: "Merci — ce formulaire n'est pas encore relié à un serveur, merci de me contacter aussi directement par e-mail.",
+      sentNote: 'Merci pour votre message — je vous répondrai rapidement.',
+      errorNote: "Une erreur est survenue lors de l'envoi. Merci de me contacter directement par e-mail.",
+      errors: {
+        name: 'Merci de renseigner votre nom.',
+        email: 'Merci de renseigner votre e-mail.',
+        emailInvalid: 'Merci de renseigner une adresse e-mail valide.',
+        message: 'Merci de renseigner un message.',
+      },
     },
     footer: {
       tagline: 'Métier · Données · IA · Automatisation',

@@ -33,7 +33,7 @@ export function Section({
             {title}
           </h2>
           {description && (
-            <p className={`mt-4 max-w-5xl text-balance text-base leading-relaxed text-ink/70 dark:text-paper/70 ${descriptionClassName}`}>
+            <p className={`mt-4 max-w-5xl text-base leading-relaxed text-ink/70 dark:text-paper/70 text-justify text-justify-last-left ${descriptionClassName}`}>
               {description}
             </p>
           )}

@@ -1,9 +1,11 @@
-import { GraduationCap, BadgeCheck } from 'lucide-react'
+import { GraduationCap, BadgeCheck, ExternalLink } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { getEducation } from '@/data/education'
 import { getProfile } from '@/data/profile'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
+
+const CREDLY_BADGE_URL = 'https://www.credly.com/badges/016dd08a-7187-4fec-83ec-c0a4b4ffc5b4'
 
 export function Education() {
   const { lang } = useLanguage()
@@ -18,15 +20,25 @@ export function Education() {
   )}`
 
   return (
-    <Section id="education" index="06" eyebrow={t.education.eyebrow} title={t.education.title}>
-      <div className="mb-8 flex flex-col items-start gap-3 rounded-sm border border-ink/10 bg-ink/[0.015] p-4 dark:border-paper/10 dark:bg-paper/[0.02] sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+    <Section id="education" index="05" eyebrow={t.education.eyebrow} title={t.education.title}>
+      <div className="mb-8 flex flex-col items-start gap-4 rounded-sm border border-ink/10 bg-ink/[0.015] p-4 dark:border-paper/10 dark:bg-paper/[0.02] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
           <img
             src="/gallery/verified-international-academic-qualifications.1.png"
             alt={t.education.wesBadgeAlt}
-            className="h-12 w-12 flex-shrink-0 rounded-sm object-contain"
+            className="h-20 w-auto flex-shrink-0 drop-shadow-sm sm:h-24"
           />
-          <p className="text-sm leading-snug text-ink/70 dark:text-paper/70">{t.education.wesText}</p>
+          <div>
+            <p className="text-sm leading-snug text-ink/70 dark:text-paper/70 text-justify text-justify-last-left">{t.education.wesText}</p>
+            <a
+              href={CREDLY_BADGE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1.5 inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wide text-ledger hover:text-ledger-dark dark:text-ledger-light"
+            >
+              {t.education.verifyOnCredly} <ExternalLink size={12} />
+            </a>
+          </div>
         </div>
         <a
           href={mailtoHref}
