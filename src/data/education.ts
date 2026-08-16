@@ -19,7 +19,7 @@ const educationEn: EducationEntry[] = [
   },
   {
     degree: "Bachelor's Degree",
-    field: 'Information and Communication Technologies — IoT Networks',
+    field: 'Information and Communication Technologies, IoT Networks',
     institution: 'Université Virtuelle de Tunis',
     period: '2024',
     equivalency: 'Bachelor’s degree in Information and Communication Technologies',
@@ -50,7 +50,7 @@ const educationFr: EducationEntry[] = [
   },
   {
     degree: 'Licence',
-    field: 'Technologies de l’Information et de la Communication — Réseaux IoT',
+    field: 'Technologies de l’Information et de la Communication, Réseaux IoT',
     institution: 'Université Virtuelle de Tunis',
     period: '2024',
     equivalency: 'Baccalauréat en technologies de l’information et de la communication',

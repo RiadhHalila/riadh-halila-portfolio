@@ -90,6 +90,7 @@ export function ProjectCard({ project, onOpen, index }: ProjectCardProps) {
             </a>
           )}
         </div>
-      </div>    </motion.div>
+      </div>
+    </motion.div>
   )
 }

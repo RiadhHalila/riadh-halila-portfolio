@@ -1,11 +1,11 @@
-// GitHub integration — powers the live "More on GitHub" strip in the
+// GitHub integration: powers the live "More on GitHub" strip in the
 // Projects section, and is available for any additional dynamic use.
 //
 // The curated projects shown in Featured Projects still come from
 // src/data/projects.ts (a raw repo description isn't enough for
 // recruiter-facing storytelling), but this pulls real, live repo data
 // (name, description, stars, forks, language) directly from GitHub at
-// runtime, in the visitor's browser — nothing here is invented.
+// runtime, in the visitor's browser; nothing here is invented.
 
 export interface GitHubRepo {
   id: number

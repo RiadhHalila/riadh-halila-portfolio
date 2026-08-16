@@ -103,7 +103,7 @@ export function Hero() {
             </a>
           </motion.div>
 
-          {/* Ledger-style stat line — the hero's signature element */}
+          {/* Ledger-style stat line: the hero's signature element */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

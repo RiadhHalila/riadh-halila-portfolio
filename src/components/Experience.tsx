@@ -40,7 +40,7 @@ export function Experience() {
             </div>
             <h3 className="font-display text-xl font-medium text-ink dark:text-paper">{entry.title}</h3>
             <p className="mt-0.5 text-sm text-ink/60 dark:text-paper/60">
-              {entry.organization} — {entry.location}
+              {entry.organization}, {entry.location}
             </p>
             <ul className="mt-3 space-y-1.5">
               {entry.points.map((point, idx) => (

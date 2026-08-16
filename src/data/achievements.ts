@@ -23,7 +23,7 @@ const achievementsEn: Achievement[] = [
     id: "ieee",
     title: "Active Member, IEEE Student Branch UAS",
     organization: "IEEE Student Branch UAS",
-    period: "January 2026 — December 2026",
+    period: "January 2026 to December 2026",
     description:
       "Led workshops on Deep Learning fundamentals and participated in branch technical events.",
     detailImage: "/images/gallery/IEEE.jpg",
@@ -33,7 +33,7 @@ const achievementsEn: Achievement[] = [
 const achievementsFr: Achievement[] = [
   {
     id: "hackathon",
-    title: "1ère place — AI Clean Air Hackathon (48h)",
+    title: "1ère place, AI Clean Air Hackathon (48h)",
     organization: "ESIET-UAS",
     period: "Décembre 2025",
     description:
@@ -44,7 +44,7 @@ const achievementsFr: Achievement[] = [
     id: "ieee",
     title: "Membre actif, IEEE Student Branch UAS",
     organization: "IEEE Student Branch UAS",
-    period: "Janvier 2026 — Décembre 2026",
+    period: "Janvier 2026 à Décembre 2026",
     description:
       "Animation d'ateliers sur les fondamentaux du Deep Learning et participation aux événements techniques de la branche.",
     detailImage: "/images/gallery/IEEE.jpg",

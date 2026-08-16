@@ -102,25 +102,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </dl>
 
-            {project.gallery && project.gallery.length > 0 && (
-              <div className="mt-7">
-                <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">
-                  {t.projectModal.screenshots}
-                </p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {project.gallery.map((src) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${project.title} screenshot`}
-                      className="aspect-video w-full rounded-sm border border-ink/10 object-cover dark:border-paper/10"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
             {project.workflow && (
               <div className="mt-7">
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.15em] text-ledger dark:text-ledger-light">

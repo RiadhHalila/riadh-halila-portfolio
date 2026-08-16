@@ -61,7 +61,7 @@ export function Education() {
               <GraduationCap size={18} className="mt-0.5 flex-shrink-0 text-ledger dark:text-ledger-light" />
               <div>
                 <h3 className="font-display text-base font-medium leading-snug text-ink dark:text-paper">
-                  {entry.degree} — {entry.field}
+                  {entry.degree}, {entry.field}
                 </h3>
                 <p className="mt-0.5 text-sm text-ink/60 dark:text-paper/60">{entry.institution}</p>
                 {entry.equivalency && (

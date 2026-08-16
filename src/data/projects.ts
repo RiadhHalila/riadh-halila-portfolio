@@ -31,8 +31,6 @@ export interface Project {
   workflow?: WorkflowStep[];
   repoUrl: string | null; // set to a real GitHub URL when available
   demoUrl: string | null; // set to a real live-demo URL when available
-  image: string | null; // path under /public/images/projects/, or null to use the generated placeholder card
-  gallery?: string[]; // additional screenshot paths under /public/images/projects/, shown in the detail modal
   githubStars: number | null;
 }
 
@@ -73,7 +71,48 @@ const projectsEn: Project[] = [
     ],
     repoUrl: "https://github.com/RiadhHalila/rapprochement-Bancaire-n8n",
     demoUrl: null,
-    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "facture-ia",
+    title: "Facture IA: Supplier Invoice Control & Validation",
+    tagline:
+      "An AI assistant that extracts, structures and audits supplier invoices, flagging duplicates, altered bank details and inconsistent amounts.",
+    categories: ["AI & Machine Learning", "Automation", "Finance"],
+    featured: true,
+    technologies: [
+      "Next.js",
+      "Supabase",
+      "NVIDIA NIM",
+      "Nemotron-OCR v2",
+      "GLM-5.2",
+      "Anomaly Detection",
+    ],
+    problem:
+      "Supplier invoice control is a financial-control blind spot: invoices arrive as scanned PDFs or images, key fields have to be re-typed by hand, and the checks that actually prevent fraud or payment errors, such as duplicate invoices, changed bank details, or amounts that don't match the PO, are easy to miss under volume.",
+    objective:
+      "Build an assistant that turns raw invoice documents into structured, verified data, and automatically surfaces the anomalies a financial controller would otherwise have to catch manually.",
+    solution:
+      "A Next.js app backed by Supabase ingests invoice documents, runs OCR extraction through NVIDIA NIM's Nemotron-OCR v2 to pull structured fields (supplier, amounts, bank details, invoice number, dates), then passes that data through GLM-5.2 for validation and anomaly detection: duplicate invoices, changed bank account details versus the supplier's known record, and amounts inconsistent with expected values.",
+    contribution:
+      "Full-stack development end to end: Next.js front end, Supabase data model, the OCR extraction pipeline, and the validation/anomaly-detection logic, applying the same control mindset used in manual financial-operations review.",
+    results: [
+      { label: "Extraction", value: "Structured data from scanned invoices" },
+      {
+        label: "Controls automated",
+        value: "Duplicates, bank detail changes, amount inconsistencies",
+      },
+    ],
+    workflow: [
+      { label: "Invoice received" },
+      { label: "OCR extraction (Nemotron-OCR v2)" },
+      { label: "Structured data (Supabase)" },
+      { label: "Validation (GLM-5.2)" },
+      { label: "Anomaly detection" },
+      { label: "Reviewable alert / report" },
+    ],
+    repoUrl: "https://github.com/RiadhHalila/Facture-IA",
+    demoUrl: null,
     githubStars: null,
   },
   {
@@ -100,7 +139,6 @@ const projectsEn: Project[] = [
     results: [{ label: "Output", value: "Interactive executive dashboard" }],
     repoUrl: "https://github.com/RiadhHalila/Customer-Churn-Analysis",
     demoUrl: null,
-    image: "/images/projects/churn.jpg",
     githubStars: null,
   },
   {
@@ -123,16 +161,15 @@ const projectsEn: Project[] = [
     ],
     repoUrl: "https://github.com/RiadhHalila/Dashboard-Power-BI-Medical",
     demoUrl: null,
-    image: null,
     githubStars: null,
   },
   {
     slug: "glioma-detection",
-    title: "Glioma Detection — Medical Image Segmentation",
+    title: "Glioma Detection: Medical Image Segmentation",
     tagline:
       "A deep learning segmentation model for brain tumor imaging, reaching a 0.90 Dice score.",
     categories: ["AI & Machine Learning"],
-    featured: true,
+    featured: false,
     technologies: [
       "Python",
       "Deep Learning",
@@ -150,29 +187,6 @@ const projectsEn: Project[] = [
     results: [{ label: "Dice score", value: "≈ 0.90" }],
     repoUrl: "https://github.com/RiadhHalila/GliomaVision-DDIM",
     demoUrl: null,
-    image: null,
-    githubStars: null,
-  },
-  {
-    slug: "ai-art-gallery",
-    title: "AI Art Gallery",
-    tagline:
-      "A React + Firebase gallery built to showcase AI-generated artwork.",
-    categories: ["Web Development", "AI & Machine Learning"],
-    featured: false,
-    technologies: ["React", "Firebase", "Generative AI"],
-    problem:
-      "AI-generated artwork needs a clean, fast interface to be browsed and shared meaningfully.",
-    objective:
-      "Build a full-stack gallery application to display and manage AI-generated artwork.",
-    solution:
-      "A React front end backed by Firebase, focused on clean UI/UX for browsing generated artwork.",
-    contribution:
-      "Full-stack development, front-end UI, Firebase integration and data structure.",
-    results: [{ label: "Output", value: "Full-stack React/Firebase web app" }],
-    repoUrl: "https://github.com/RiadhHalila/AI-Art-Gallery",
-    demoUrl: null,
-    image: null,
     githubStars: null,
   },
   {
@@ -202,7 +216,6 @@ const projectsEn: Project[] = [
     ],
     repoUrl: "https://github.com/RiadhHalila/RealvisXL_V4_Project",
     demoUrl: null,
-    image: null,
     githubStars: null,
   },
 ];
@@ -231,7 +244,10 @@ const projectsFr: Project[] = [
     contribution:
       "Conception de l'architecture du workflow de bout en bout, écriture de la logique de rapprochement en JavaScript, gestion du formatage spécifique à la comptabilité et des conventions débit/crédit, et itération sur le pipeline via un audit technique complet et des corrections.",
     results: [
-      { label: "Coût de la pile", value: "Entièrement local et gratuit (n8n + Ollama)" },
+      {
+        label: "Coût de la pile",
+        value: "Entièrement local et gratuit (n8n + Ollama)",
+      },
       { label: "Rapprochement manuel", value: "Automatisé" },
     ],
     workflow: [
@@ -244,7 +260,51 @@ const projectsFr: Project[] = [
     ],
     repoUrl: "https://github.com/RiadhHalila/rapprochement-Bancaire-n8n",
     demoUrl: null,
-    image: null,
+    githubStars: null,
+  },
+  {
+    slug: "facture-ia",
+    title: "Facture IA : Contrôle et validation des factures fournisseurs",
+    tagline:
+      "Un assistant IA qui extrait, structure et audite les factures fournisseurs, en repérant doublons, RIB modifiés et montants incohérents.",
+    categories: ["AI & Machine Learning", "Automation", "Finance"],
+    featured: true,
+    technologies: [
+      "Next.js",
+      "Supabase",
+      "NVIDIA NIM",
+      "Nemotron-OCR v2",
+      "GLM-5.2",
+      "Détection d'anomalies",
+    ],
+    problem:
+      "Le contrôle des factures fournisseurs est un angle mort du contrôle financier : les factures arrivent en PDF ou images scannées, les champs clés doivent être ressaisis à la main, et les vérifications qui préviennent réellement la fraude ou les erreurs de paiement, comme les factures en double, un RIB modifié, ou des montants ne correspondant pas au bon de commande, sont faciles à manquer dès que le volume augmente.",
+    objective:
+      "Construire un assistant qui transforme les documents de facture bruts en données structurées et vérifiées, et qui fait remonter automatiquement les anomalies qu'un contrôleur financier devrait sinon détecter manuellement.",
+    solution:
+      "Une application Next.js adossée à Supabase ingère les documents de facture, effectue l'extraction OCR via Nemotron-OCR v2 (NVIDIA NIM) pour en tirer les champs structurés (fournisseur, montants, coordonnées bancaires, numéro de facture, dates), puis fait passer ces données par GLM-5.2 pour la validation et la détection d'anomalies : factures en double, changement de coordonnées bancaires par rapport à la fiche fournisseur connue, et montants incohérents avec les valeurs attendues.",
+    contribution:
+      "Développement full-stack de bout en bout : front-end Next.js, modèle de données Supabase, pipeline d'extraction OCR, et logique de validation/détection d'anomalies, en appliquant la même rigueur de contrôle que dans la vérification manuelle des opérations financières.",
+    results: [
+      {
+        label: "Extraction",
+        value: "Données structurées à partir de factures scannées",
+      },
+      {
+        label: "Contrôles automatisés",
+        value: "Doublons, changements de RIB, écarts de montants",
+      },
+    ],
+    workflow: [
+      { label: "Facture reçue" },
+      { label: "Extraction OCR (Nemotron-OCR v2)" },
+      { label: "Données structurées (Supabase)" },
+      { label: "Validation (GLM-5.2)" },
+      { label: "Détection d'anomalies" },
+      { label: "Alerte / rapport vérifiable" },
+    ],
+    repoUrl: "https://github.com/RiadhHalila/Facture-IA",
+    demoUrl: null,
     githubStars: null,
   },
   {
@@ -268,10 +328,11 @@ const projectsFr: Project[] = [
       "Un tableau de bord Power BI combinant cartes de KPI, visuels de cohortes et de tendances, et filtrage en profondeur pour passer d'un taux d'attrition global aux segments et comportements précis qui le déterminent.",
     contribution:
       "Modélisation des données, mesures DAX, conception du tableau de bord et récit analytique reliant les KPI aux décisions métier.",
-    results: [{ label: "Résultat", value: "Tableau de bord exécutif interactif" }],
+    results: [
+      { label: "Résultat", value: "Tableau de bord exécutif interactif" },
+    ],
     repoUrl: "https://github.com/RiadhHalila/Customer-Churn-Analysis",
     demoUrl: null,
-    image: "/images/projects/churn.jpg",
     githubStars: null,
   },
   {
@@ -288,22 +349,25 @@ const projectsFr: Project[] = [
       "Consolider les indicateurs de santé clés dans un tableau de bord interactif unique pour un suivi plus rapide.",
     solution:
       "Un tableau de bord Power BI avec suivi des KPI et visualisation interactive conçu pour une lecture claire et rapide.",
-    contribution: "Conception du tableau de bord, sélection des KPI et visualisation des données.",
+    contribution:
+      "Conception du tableau de bord, sélection des KPI et visualisation des données.",
     results: [
-      { label: "Résultat", value: "Tableau de bord interactif de KPI de santé" },
+      {
+        label: "Résultat",
+        value: "Tableau de bord interactif de KPI de santé",
+      },
     ],
     repoUrl: "https://github.com/RiadhHalila/Dashboard-Power-BI-Medical",
     demoUrl: null,
-    image: null,
     githubStars: null,
   },
   {
     slug: "glioma-detection",
-    title: "Détection de gliomes — segmentation d'images médicales",
+    title: "Détection de gliomes : segmentation d'images médicales",
     tagline:
       "Un modèle de segmentation en deep learning pour l'imagerie des tumeurs cérébrales, atteignant un score Dice de 0,90.",
     categories: ["AI & Machine Learning"],
-    featured: true,
+    featured: false,
     technologies: [
       "Python",
       "Deep Learning",
@@ -312,38 +376,16 @@ const projectsFr: Project[] = [
       "Image Segmentation",
     ],
     problem:
-      "La segmentation manuelle des régions de gliome sur les IRM est chronophage et nécessite une relecture spécialisée — un banc d'essai académique bien étudié pour la vision par ordinateur médicale.",
+      "La segmentation manuelle des régions de gliome sur les IRM est chronophage et nécessite une relecture spécialisée, sur un banc d'essai académique bien étudié pour la vision par ordinateur médicale.",
     objective:
       "Entraîner et évaluer un modèle de segmentation en deep learning sur le jeu de données BRATS, en tant que projet appliqué d'IA / vision par ordinateur.",
     solution:
       "Un pipeline de segmentation entraîné sur le jeu de données BRATS, évalué avec le coefficient de Dice comme métrique de performance principale.",
-    contribution: "Développement du modèle, pipeline d'entraînement et évaluation.",
+    contribution:
+      "Développement du modèle, pipeline d'entraînement et évaluation.",
     results: [{ label: "Score Dice", value: "≈ 0,90" }],
     repoUrl: "https://github.com/RiadhHalila/GliomaVision-DDIM",
     demoUrl: null,
-    image: null,
-    githubStars: null,
-  },
-  {
-    slug: "ai-art-gallery",
-    title: "Galerie d'art IA",
-    tagline:
-      "Une galerie React + Firebase conçue pour présenter des œuvres générées par IA.",
-    categories: ["Web Development", "AI & Machine Learning"],
-    featured: false,
-    technologies: ["React", "Firebase", "Generative AI"],
-    problem:
-      "Les œuvres générées par IA ont besoin d'une interface épurée et rapide pour être parcourues et partagées de manière pertinente.",
-    objective:
-      "Construire une application de galerie full-stack pour afficher et gérer des œuvres générées par IA.",
-    solution:
-      "Un front-end React adossé à Firebase, centré sur une UI/UX épurée pour parcourir les œuvres générées.",
-    contribution:
-      "Développement full-stack, UI front-end, intégration Firebase et structure des données.",
-    results: [{ label: "Résultat", value: "Application web full-stack React/Firebase" }],
-    repoUrl: "https://github.com/RiadhHalila/AI-Art-Gallery",
-    demoUrl: null,
-    image: null,
     githubStars: null,
   },
   {
@@ -369,11 +411,13 @@ const projectsFr: Project[] = [
     contribution:
       "Développement complet du pipeline, agent de prompt engineering LLM, intégration de la génération d'images SDXL, optimisation matérielle et interface Gradio.",
     results: [
-      { label: "Résultat", value: "Pipeline Python/Gradio de génération d'images IA" },
+      {
+        label: "Résultat",
+        value: "Pipeline Python/Gradio de génération d'images IA",
+      },
     ],
     repoUrl: "https://github.com/RiadhHalila/RealvisXL_V4_Project",
     demoUrl: null,
-    image: null,
     githubStars: null,
   },
 ];

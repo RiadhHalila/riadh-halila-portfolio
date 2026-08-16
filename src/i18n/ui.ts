@@ -112,7 +112,7 @@ export const ui = {
       sendMessage: "Send message",
       sending: "Sending…",
       messageSent: "Message sent",
-      sentNote: "Thanks for reaching out — I'll get back to you soon.",
+      sentNote: "Thanks for reaching out. I'll get back to you soon.",
       errorNote:
         "Something went wrong sending your message. Please email me directly instead.",
       errors: {
@@ -127,7 +127,7 @@ export const ui = {
     },
     gallery: {
       empty:
-        "Gallery — drop hackathon & certificate photos in public/gallery, certifications or achievements",
+        "Gallery: drop hackathon & certificate photos in public/gallery, certifications or achievements",
       close: "Close",
       previous: "Previous photo",
       next: "Next photo",

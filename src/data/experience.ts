@@ -13,7 +13,7 @@ export interface ExperienceEntry {
 const experienceEn: ExperienceEntry[] = [
   {
     id: "bct-head-of-service",
-    period: "April 2019 — July 2026",
+    period: "April 2019 to July 2026",
     title: "Head of Accounting Operations Control Service",
     organization: "Central Bank of Tunisia (BCT)",
     location: "Tunis, Tunisia",
@@ -27,7 +27,7 @@ const experienceEn: ExperienceEntry[] = [
   },
   {
     id: "italcar-hr-coordinator",
-    period: "January 2015 — March 2019",
+    period: "January 2015 to March 2019",
     title: "Human Resources Coordinator",
     organization: "ITALCAR-SA",
     location: "Tunisia",
@@ -40,7 +40,7 @@ const experienceEn: ExperienceEntry[] = [
   },
   {
     id: "private-math-tutor",
-    period: "January 2015 — July 2024",
+    period: "January 2015 to July 2024",
     title: "Private Mathematics Tutor",
     organization: "Independent / Part-Time",
     location: "Tunisia",
@@ -51,7 +51,7 @@ const experienceEn: ExperienceEntry[] = [
   },
   {
     id: "gold-phone-teleoperator",
-    period: "January 2013 — December 2014",
+    period: "January 2013 to December 2014",
     title: "Teleoperator, Francophone Customer Relations",
     organization: "Gold Phone Call Center",
     location: "Tunisia",
@@ -65,7 +65,7 @@ const experienceEn: ExperienceEntry[] = [
 const experienceFr: ExperienceEntry[] = [
   {
     id: "bct-head-of-service",
-    period: "Avril 2019 — Juillet 2026",
+    period: "Avril 2019 à Juillet 2026",
     title: "Chef du service de contrôle des opérations comptables",
     organization: "Banque Centrale de Tunisie (BCT)",
     location: "Tunis, Tunisie",
@@ -79,7 +79,7 @@ const experienceFr: ExperienceEntry[] = [
   },
   {
     id: "italcar-hr-coordinator",
-    period: "Janvier 2015 — Mars 2019",
+    period: "Janvier 2015 à Mars 2019",
     title: "Coordinateur Ressources Humaines",
     organization: "ITALCAR-SA",
     location: "Tunisie",
@@ -92,7 +92,7 @@ const experienceFr: ExperienceEntry[] = [
   },
   {
     id: "private-math-tutor",
-    period: "Janvier 2015 — Juillet 2024",
+    period: "Janvier 2015 à Juillet 2024",
     title: "Enseignant particulier de mathématiques",
     organization: "Indépendant / Temps partiel",
     location: "Tunisie",
@@ -103,7 +103,7 @@ const experienceFr: ExperienceEntry[] = [
   },
   {
     id: "gold-phone-teleoperator",
-    period: "Janvier 2013 — Décembre 2014",
+    period: "Janvier 2013 à Décembre 2014",
     title: "Téléopérateur, relation client francophone",
     organization: "Gold Phone Call Center",
     location: "Tunisie",
