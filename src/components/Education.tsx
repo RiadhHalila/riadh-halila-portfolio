@@ -1,9 +1,11 @@
 import { GraduationCap, BadgeCheck, ExternalLink } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { getEducation } from '@/data/education'
+import { getProfile } from '@/data/profile'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
 import { requestCvMessage } from '@/lib/contactPrefill'
+import { openMailtoWithFallback } from '@/lib/mailto'
 
 const CREDLY_BADGE_URL = 'https://www.credly.com/badges/016dd08a-7187-4fec-83ec-c0a4b4ffc5b4'
 
@@ -11,10 +13,16 @@ export function Education() {
   const { lang } = useLanguage()
   const t = useUi(lang)
   const education = getEducation(lang)
+  const profile = getProfile(lang)
 
   const handleRequestReport = () => {
-    requestCvMessage(t.education.reportPrefillMessage)
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+    openMailtoWithFallback(
+      { to: profile.email, subject: t.education.reportEmailSubject, body: t.education.reportPrefillMessage },
+      () => {
+        requestCvMessage(t.education.reportPrefillMessage)
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+      },
+    )
   }
 
   return (

@@ -5,12 +5,15 @@ import { useTheme } from '@/hooks/useTheme'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
 import { requestCvMessage } from '@/lib/contactPrefill'
+import { openMailtoWithFallback } from '@/lib/mailto'
+import { getProfile } from '@/data/profile'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const { lang, toggleLang } = useLanguage()
   const t = useUi(lang)
+  const profile = getProfile(lang)
 
   const NAV_ITEMS = [
     { id: 'home', label: t.nav.home },
@@ -31,8 +34,13 @@ export function Navbar() {
   }
 
   const handleRequestCv = () => {
-    requestCvMessage(t.contact.cvPrefillMessage)
-    handleNavigate('contact')
+    openMailtoWithFallback(
+      { to: profile.email, subject: t.contact.cvEmailSubject, body: t.contact.cvPrefillMessage },
+      () => {
+        requestCvMessage(t.contact.cvPrefillMessage)
+        handleNavigate('contact')
+      },
+    )
   }
 
   return (

@@ -6,6 +6,7 @@ import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useUi } from "@/i18n/ui";
 import { requestCvMessage } from "@/lib/contactPrefill";
+import { openMailtoWithFallback } from "@/lib/mailto";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -69,10 +70,15 @@ export function Hero() {
               variant="secondary"
               onClick={(e) => {
                 e.preventDefault();
-                requestCvMessage(t.contact.cvPrefillMessage);
-                document
-                  .getElementById("contact")
-                  ?.scrollIntoView({ behavior: "smooth" });
+                openMailtoWithFallback(
+                  { to: profile.email, subject: t.contact.cvEmailSubject, body: t.contact.cvPrefillMessage },
+                  () => {
+                    requestCvMessage(t.contact.cvPrefillMessage);
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  },
+                );
               }}
             >
               {t.hero.downloadResume}
