@@ -12,7 +12,7 @@ export interface Achievement {
 const achievementsEn: Achievement[] = [
   {
     id: "hackathon",
-    title: "1st Place — AI Clean Air Hackathon (48h)",
+    title: "1st Place, AI Clean Air Hackathon (48h)",
     organization: "ESIET-UAS",
     period: "December 2025",
     description:
@@ -51,6 +51,9 @@ const achievementsFr: Achievement[] = [
   },
 ];
 
-export const achievementsByLang = { en: achievementsEn, fr: achievementsFr } as const;
+export const achievementsByLang = {
+  en: achievementsEn,
+  fr: achievementsFr,
+} as const;
 export const getAchievements = (lang: Lang) => achievementsByLang[lang];
 export const achievements = achievementsEn;

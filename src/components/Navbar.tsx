@@ -2,16 +2,15 @@ import { useState } from 'react'
 import { Menu, X, Moon, Sun } from 'lucide-react'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { useTheme } from '@/hooks/useTheme'
-import { getProfile } from '@/data/profile'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
+import { requestCvMessage } from '@/lib/contactPrefill'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const { lang, toggleLang } = useLanguage()
   const t = useUi(lang)
-  const profile = getProfile(lang)
 
   const NAV_ITEMS = [
     { id: 'home', label: t.nav.home },
@@ -31,6 +30,11 @@ export function Navbar() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const handleRequestCv = () => {
+    requestCvMessage(t.contact.cvPrefillMessage)
+    handleNavigate('contact')
+  }
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-md dark:border-paper/10 dark:bg-navy/85">
       <div className="mx-auto flex h-16 max-w-content items-center justify-between px-6 md:px-10">
@@ -40,7 +44,7 @@ export function Navbar() {
             e.preventDefault()
             handleNavigate('home')
           }}
-          className="font-display text-lg font-medium tracking-tight text-ink dark:text-paper"
+          className="whitespace-nowrap font-display text-lg font-medium tracking-tight text-ink dark:text-paper"
         >
           Riadh Halila
         </a>
@@ -50,7 +54,7 @@ export function Navbar() {
             <button
               key={item.id}
               onClick={() => handleNavigate(item.id)}
-              className={`relative rounded-sm px-3 py-2 font-mono text-[13px] uppercase tracking-wide transition-colors hover:bg-ledger/10 hover:text-ledger dark:hover:bg-ledger-light/10 dark:hover:text-ledger-light ${
+              className={`relative whitespace-nowrap rounded-sm px-3 py-2 font-mono text-[13px] uppercase tracking-wide transition-colors hover:bg-ledger/10 hover:text-ledger dark:hover:bg-ledger-light/10 dark:hover:text-ledger-light ${
                 active === item.id
                   ? 'text-ledger dark:text-ledger-light'
                   : 'text-ink/60 dark:text-paper/60'
@@ -80,13 +84,12 @@ export function Navbar() {
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a
-            href={profile.resumeUrl}
-            download
-            className="hidden w-[104px] flex-shrink-0 justify-center rounded-sm border border-ink/15 px-4 py-2 font-mono text-[13px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light sm:inline-flex"
+          <button
+            onClick={handleRequestCv}
+            className="hidden w-[120px] flex-shrink-0 justify-center whitespace-nowrap rounded-sm border border-ink/15 px-4 py-2 font-mono text-[13px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light sm:inline-flex"
           >
             {t.navbar.resume}
-          </a>
+          </button>
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? t.navbar.closeMenu : t.navbar.openMenu}
@@ -119,13 +122,12 @@ export function Navbar() {
               </li>
             ))}
             <li className="pt-1 sm:hidden">
-              <a
-                href={profile.resumeUrl}
-                download
+              <button
+                onClick={handleRequestCv}
                 className="block w-full rounded-sm border border-ink/15 px-3 py-2.5 text-center font-mono text-sm uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light"
               >
                 {t.navbar.resume}
-              </a>
+              </button>
             </li>
           </ul>
         </nav>

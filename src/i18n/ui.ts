@@ -13,7 +13,7 @@ export const ui = {
       contact: 'Contact',
     },
     navbar: {
-      resume: 'Resume',
+      resume: 'Get my CV',
       switchToLight: 'Switch to light mode',
       switchToDark: 'Switch to dark mode',
       openMenu: 'Open menu',
@@ -24,7 +24,7 @@ export const ui = {
     },
     hero: {
       viewProjects: 'View Projects',
-      downloadResume: 'Download Resume',
+      downloadResume: 'Get my CV',
       linkedinProfile: 'LinkedIn profile',
       githubProfile: 'GitHub profile',
     },
@@ -92,6 +92,7 @@ export const ui = {
       wesText: 'Credentials evaluated by World Education Services (WES), a designated Canadian credential assessment organization.',
       wesBadgeAlt: 'WES Verified International Academic Qualifications',
       requestReport: 'Request the full report',
+      reportPrefillMessage: 'Hi Riadh, could you send me the full WES credential evaluation report? Thanks!',
       verifyOnCredly: 'Verify on Credly',
     },
     contact: {
@@ -102,6 +103,7 @@ export const ui = {
       name: 'Name',
       email: 'Email',
       message: 'Message',
+      cvPrefillMessage: "Hi Riadh, could you send me your CV? Thanks!",
       sendMessage: 'Send message',
       sending: 'Sending…',
       messageSent: 'Message sent',
@@ -139,7 +141,7 @@ export const ui = {
       contact: 'Contact',
     },
     navbar: {
-      resume: 'CV',
+      resume: 'Mon CV',
       switchToLight: 'Passer en mode clair',
       switchToDark: 'Passer en mode sombre',
       openMenu: 'Ouvrir le menu',
@@ -150,7 +152,7 @@ export const ui = {
     },
     hero: {
       viewProjects: 'Voir les projets',
-      downloadResume: 'Télécharger le CV',
+      downloadResume: 'Recevoir mon CV',
       linkedinProfile: 'Profil LinkedIn',
       githubProfile: 'Profil GitHub',
     },
@@ -218,6 +220,7 @@ export const ui = {
       wesText: 'Diplômes évalués par World Education Services (WES), un organisme désigné d’évaluation des diplômes au Canada.',
       wesBadgeAlt: 'Badge WES — Qualifications académiques internationales vérifiées',
       requestReport: 'Demander le rapport complet',
+      reportPrefillMessage: 'Bonjour Riadh, pourriez-vous m’envoyer le rapport complet d’évaluation WES ? Merci !',
       verifyOnCredly: 'Vérifier sur Credly',
     },
     contact: {
@@ -228,6 +231,7 @@ export const ui = {
       name: 'Nom',
       email: 'E-mail',
       message: 'Message',
+      cvPrefillMessage: 'Bonjour Riadh, pourriez-vous m’envoyer votre CV ? Merci !',
       sendMessage: 'Envoyer le message',
       sending: 'Envoi…',
       messageSent: 'Message envoyé',

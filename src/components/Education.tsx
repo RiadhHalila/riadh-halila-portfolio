@@ -1,9 +1,9 @@
 import { GraduationCap, BadgeCheck, ExternalLink } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { getEducation } from '@/data/education'
-import { getProfile } from '@/data/profile'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
+import { requestCvMessage } from '@/lib/contactPrefill'
 
 const CREDLY_BADGE_URL = 'https://www.credly.com/badges/016dd08a-7187-4fec-83ec-c0a4b4ffc5b4'
 
@@ -11,13 +11,11 @@ export function Education() {
   const { lang } = useLanguage()
   const t = useUi(lang)
   const education = getEducation(lang)
-  const profile = getProfile(lang)
 
-  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    lang === 'fr'
-      ? 'Demande — rapport d’évaluation WES'
-      : 'Request — WES credential evaluation report',
-  )}`
+  const handleRequestReport = () => {
+    requestCvMessage(t.education.reportPrefillMessage)
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <Section id="education" index="05" eyebrow={t.education.eyebrow} title={t.education.title}>
@@ -40,12 +38,12 @@ export function Education() {
             </a>
           </div>
         </div>
-        <a
-          href={mailtoHref}
+        <button
+          onClick={handleRequestReport}
           className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-sm border border-ink/15 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide text-ink hover:border-ledger hover:text-ledger dark:border-paper/20 dark:text-paper dark:hover:border-ledger-light dark:hover:text-ledger-light"
         >
           {t.education.requestReport}
-        </a>
+        </button>
       </div>
 
       <div className="divide-y divide-ink/10 dark:divide-paper/10">

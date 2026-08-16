@@ -5,6 +5,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useUi } from "@/i18n/ui";
+import { requestCvMessage } from "@/lib/contactPrefill";
 
 export function Hero() {
   const { lang } = useLanguage();
@@ -63,7 +64,17 @@ export function Hero() {
             >
               {t.hero.viewProjects} <ArrowDown size={15} />
             </LinkButton>
-            <LinkButton href={profile.resumeUrl} variant="secondary" download>
+            <LinkButton
+              href="#contact"
+              variant="secondary"
+              onClick={(e) => {
+                e.preventDefault();
+                requestCvMessage(t.contact.cvPrefillMessage);
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
               {t.hero.downloadResume}
             </LinkButton>
             <a

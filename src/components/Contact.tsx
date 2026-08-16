@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Mail, Linkedin, Github, MapPin } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 import { getProfile } from '@/data/profile'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { useUi } from '@/i18n/ui'
+import { onCvMessageRequest } from '@/lib/contactPrefill'
 
 type FormErrors = Partial<Record<'name' | 'email' | 'message', string>>
 type Status = 'idle' | 'sending' | 'sent' | 'error'
@@ -15,6 +16,9 @@ export function Contact() {
   const profile = getProfile(lang)
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<FormErrors>({})
+  const [message, setMessage] = useState('')
+
+  useEffect(() => onCvMessageRequest(setMessage), [])
 
   const validate = (form: HTMLFormElement): FormErrors => {
     const data = new FormData(form)
@@ -54,6 +58,7 @@ export function Contact() {
       if (!res.ok) throw new Error('Request failed')
       setStatus('sent')
       form.reset()
+      setMessage('')
     } catch {
       setStatus('error')
     }
@@ -145,6 +150,8 @@ export function Contact() {
             id="message"
             name="message"
             rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'message-error' : undefined}
             className={fieldClass(Boolean(errors.message))}

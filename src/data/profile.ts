@@ -19,8 +19,6 @@ const profileEn = {
   subTagline:
     "Seven years controlling financial and accounting operations at a central bank, now building the data, AI and automation systems that make those same operations faster and more reliable.",
   heroKicker: "Operations-native. AI & Automation-built.",
-  // drop your English PDF resume in /public with this filename
-  resumeUrl: "/resume-riadh-halila-en.pdf",
   languages: [
     "Arabic",
     "French (professional, TCF Canada C1)",
@@ -30,8 +28,6 @@ const profileEn = {
 
 const profileFr = {
   ...profileBase,
-  // drop your French PDF resume in /public with this filename
-  resumeUrl: "/resume-riadh-halila-fr.pdf",
   role: "Professionnel en Business, Data & Automatisation IA",
   tagline: "Le métier rencontre la Data, l'IA & l'Automatisation.",
   subTagline:
