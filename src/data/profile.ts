@@ -6,6 +6,7 @@ const profileBase = {
   name: "Riadh Halila",
   location: "Ottawa, Ontario, Canada",
   email: "riadh_halila@yahoo.com",
+  phone: "+1 (437) 870-3036", // displayed as-is; tel: link strips formatting automatically
   linkedin: "https://linkedin.com/in/riadh-halila-610081ba",
   github: "https://github.com/RiadhHalila",
   githubUsername: "RiadhHalila", // used for the live GitHub repos integration

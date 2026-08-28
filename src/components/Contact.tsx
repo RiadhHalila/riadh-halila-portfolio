@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Mail, Linkedin, Github, MapPin } from 'lucide-react'
+import { Mail, Linkedin, Github, MapPin, Phone } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 import { getProfile } from '@/data/profile'
@@ -80,6 +80,12 @@ export function Contact() {
             className="inline-flex items-center gap-2 rounded-sm border border-ink/15 px-3 py-2 text-sm text-ink/75 transition-colors hover:border-ledger hover:text-ledger dark:border-paper/15 dark:text-paper/75 dark:hover:border-ledger-light dark:hover:text-ledger-light"
           >
             <Mail size={15} className="flex-shrink-0" /> {profile.email}
+          </a>
+          <a
+            href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
+            className="inline-flex items-center gap-2 rounded-sm border border-ink/15 px-3 py-2 text-sm text-ink/75 transition-colors hover:border-ledger hover:text-ledger dark:border-paper/15 dark:text-paper/75 dark:hover:border-ledger-light dark:hover:text-ledger-light"
+          >
+            <Phone size={15} className="flex-shrink-0" /> {profile.phone}
           </a>
           <a
             href={profile.linkedin}
